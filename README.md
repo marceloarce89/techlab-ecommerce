@@ -1,6 +1,6 @@
 # Proyecto Final - TechLab E-commerce
 
-Proyecto final del curso Back-End Java de Talento Tech Buenos Aires, Comisión 26138.
+Proyecto final del curso Back-End Java de Talento Tech Buenos Aires
 
 El proyecto consiste en una API REST desarrollada con Spring Boot para gestionar un sistema básico de e-commerce. Permite administrar categorías, productos, usuarios, favoritos y pedidos. También incluye un frontend simple en HTML, CSS y JavaScript para probar las operaciones principales desde el navegador.
 
