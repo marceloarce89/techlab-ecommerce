@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin - TechLab</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #222;
+        }
+
+        .admin-contenedor {
+            width: 92%;
+            margin: 25px auto;
+        }
+
+        .admin-header {
+            background-color: #088178;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .admin-header h1 {
+            margin-top: 0;
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .admin-menu button,
+        .boton-admin {
+            background-color: #088178;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .admin-menu button:hover,
+        .boton-admin:hover {
+            background-color: #066960;
+        }
+
+        .seccion-admin {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .seccion-admin.activa {
+            display: block;
+        }
+
+        .formulario-admin {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .formulario-admin input,
+        .formulario-admin select {
+            padding: 10px;
+            min-width: 180px;
+        }
+
+        .card-admin {
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .card-admin h3 {
+            margin-top: 0;
+        }
+
+        .acciones-admin button {
+            margin-right: 8px;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-editar {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-eliminar {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-estado {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .stock-bajo {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .linea-temporal {
+            background-color: #eef6f5;
+            border: 1px solid #b7d8d5;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .respuesta-panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        pre {
+            background-color: #111827;
+            color: #d1d5db;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-contenedor">
+
+    <div class="admin-header">
+        <h1>Panel de Administración TechLab</h1>
+        <p>Frontend básico en HTML, CSS y JavaScript conectado a la API REST Spring Boot.</p>
+        <p>Desde este panel se prueban categorías, productos, usuarios, favoritos, pedidos, historial y stock bajo.</p>
+    </div>
+
+    <div class="admin-menu">
+        <button onclick="mostrarSeccionAdmin('seccionCategorias')">Categorías</button>
+        <button onclick="mostrarSeccionAdmin('seccionProductos')">Productos</button>
+        <button onclick="mostrarSeccionAdmin('seccionUsuarios')">Usuarios</button>
+        <button onclick="mostrarSeccionAdmin('seccionFavoritos')">Favoritos</button>
+        <button onclick="mostrarSeccionAdmin('seccionCrearPedido')">Crear Pedido</button>
+        <button onclick="mostrarSeccionAdmin('seccionPedidos')">Pedidos</button>
+        <button onclick="mostrarSeccionAdmin('seccionHistorial')">Historial</button>
+        <button onclick="mostrarSeccionAdmin('seccionStock')">Stock Bajo</button>
+    </div>
+
+    <section id="seccionCategorias" class="seccion-admin activa">
+        <h2>Categorías</h2>
+
+        <div class="formulario-admin">
+            <input type="text" id="categoriaNombre" placeholder="Nombre">
+            <input type="text" id="categoriaDescripcion" placeholder="Descripción">
+            <button class="boton-admin" onclick="crearCategoria()">Crear Categoría</button>
+        </div>
+
+        <button class="boton-admin" onclick="cargarCategorias()">Actualizar listado</button>
+        <div id="listaCategorias"></div>
+    </section>
+
+    <section id="seccionProductos" class="seccion-admin">
+        <h2>Productos</h2>
+
+        <div class="formulario-admin">
+            <input type="text" id="productoNombre" placeholder="Nombre">
+            <input type="text" id="productoDescripcion" placeholder="Descripción">
+            <input type="number" id="productoPrecio" placeholder="Precio">
+            <input type="text" id="productoImagen" placeholder="Imagen URL">
+            <input type="number" id="productoStock" placeholder="Stock">
+            <select id="productoCategoria"></select>
+            <button class="boton-admin" onclick="crearProducto()">Crear Producto</button>
+        </div>
+
+        <h3>Buscar producto</h3>
+
+        <div class="formulario-admin">
+            <input type="text" id="buscarProductoTexto" placeholder="ID o nombre">
+            <button class="boton-admin" onclick="buscarProducto()">Buscar</button>
+            <button class="boton-admin" onclick="cargarProductos()">Ver todos</button>
+        </div>
+
+        <div id="listaProductos"></div>
+    </section>
+
+    <section id="seccionUsuarios" class="seccion-admin">
+        <h2>Usuarios</h2>
+
+        <div class="formulario-admin">
+            <input type="text" id="usuarioNombre" placeholder="Nombre">
+            <input type="email" id="usuarioEmail" placeholder="Email">
+            <button class="boton-admin" onclick="crearUsuario()">Crear Usuario</button>
+        </div>
+
+        <button class="boton-admin" onclick="cargarUsuarios()">Actualizar listado</button>
+        <div id="listaUsuarios"></div>
+    </section>
+
+    <section id="seccionFavoritos" class="seccion-admin">
+        <h2>Favoritos</h2>
+
+        <div class="formulario-admin">
+            <select id="favoritoUsuario"></select>
+            <select id="favoritoProducto"></select>
+            <button class="boton-admin" onclick="agregarFavorito()">Agregar a Favoritos</button>
+        </div>
+
+        <p>Para quitar un favorito, usá el botón que aparece en la tarjeta del usuario.</p>
+        <div id="listaFavoritos"></div>
+    </section>
+
+    <section id="seccionCrearPedido" class="seccion-admin">
+        <h2>Crear Pedido</h2>
+
+        <div class="formulario-admin">
+            <select id="pedidoUsuario"></select>
+            <select id="pedidoProducto"></select>
+            <input type="number" id="pedidoCantidad" placeholder="Cantidad" min="1">
+            <button class="boton-admin" onclick="agregarLineaTemporal()">Agregar Línea</button>
+        </div>
+
+        <h3>Líneas del pedido</h3>
+        <div id="lineasPedidoTemporal"></div>
+
+        <button class="boton-admin" onclick="crearPedido()">Crear Pedido</button>
+        <button class="boton-admin" onclick="limpiarPedidoTemporal()">Limpiar Pedido</button>
+    </section>
+
+    <section id="seccionPedidos" class="seccion-admin">
+        <h2>Pedidos</h2>
+
+        <button class="boton-admin" onclick="cargarPedidos()">Actualizar pedidos</button>
+        <div id="listaPedidos"></div>
+    </section>
+
+    <section id="seccionHistorial" class="seccion-admin">
+        <h2>Historial de Pedidos por Usuario</h2>
+
+        <div class="formulario-admin">
+            <select id="historialUsuario"></select>
+            <button class="boton-admin" onclick="cargarHistorialUsuario()">Ver Historial</button>
+        </div>
+
+        <div id="listaHistorial"></div>
+    </section>
+
+    <section id="seccionStock" class="seccion-admin">
+        <h2>Productos con Stock Bajo</h2>
+        <p>Se consideran con stock bajo los productos con 5 unidades o menos.</p>
+
+        <button class="boton-admin" onclick="cargarStockBajo()">Actualizar stock bajo</button>
+        <div id="listaStockBajo"></div>
+    </section>
+
+    <section class="respuesta-panel">
+        <h2>Respuesta de la API</h2>
+        <pre id="respuestaApi">Sin operaciones todavía.</pre>
+    </section>
+
+</div>
+
+<script src="/script/admin.js"></script>
+</body>
+</html>
